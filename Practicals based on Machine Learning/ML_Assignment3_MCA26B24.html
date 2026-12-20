@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ML Practical Assignment 3 — Solutions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f4f0;
+    --panel:#ffffff;
+    --ink:#1e2430;
+    --ink-soft:#5a6270;
+    --accent:#2c4a6e;
+    --accent-2:#b5651d;
+    --line:#dedad2;
+    --code-bg:#1b2230;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.5;
+  }
+  header{
+    padding:48px 24px 32px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
+  }
+  header h1{
+    font-size:1.9rem;
+    margin:0 0 6px;
+    letter-spacing:0.2px;
+    font-weight:600;
+    color:var(--accent);
+  }
+  header p{
+    margin:2px 0;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    font-family:Georgia, serif;
+  }
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding:32px 20px 80px;
+  }
+  .question{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:28px;
+    overflow:hidden;
+  }
+  .question-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    padding:18px 22px 12px;
+  }
+  .qnum{
+    font-family:Georgia,serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--accent-2);
+    min-width:30px;
+  }
+  .qtext{
+    font-size:1rem;
+    color:var(--ink);
+    margin:0;
+  }
+  pre{
+    margin:0;
+    padding:16px 20px;
+    overflow-x:auto;
+    background:var(--code-bg);
+    font-size:0.85rem;
+  }
+  code{
+    font-family:'Consolas','Menlo',monospace;
+  }
+  .output{
+    padding:12px 22px 18px;
+    font-family:'Consolas','Menlo',monospace;
+    font-size:0.78rem;
+    color:#3a4552;
+    background:#f0efe9;
+    border-top:1px solid var(--line);
+    white-space:pre;
+    overflow-x:auto;
+  }
+  .output-label{
+    font-family:Georgia,serif;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    display:block;
+    white-space:normal;
+  }
+  .note{
+    margin:0;
+    padding:0 22px 16px;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .toc{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:18px 24px;
+    margin-bottom:32px;
+    font-size:0.88rem;
+  }
+  .toc h2{
+    margin:0 0 10px;
+    font-size:1rem;
+    color:var(--accent);
+  }
+  .toc a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    display:inline-block;
+    margin:2px 10px 2px 0;
+  }
+  .toc a:hover{ color: var(--accent-2); }
+  footer{
+    text-align:center;
+    padding:24px;
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Practical Assignment&nbsp;3 — Machine Learning</h1>
+  <p>GLS University · Faculty of Computer Application and Information Technology</p>
+  <p>MCA — Semester I · Div : B </p>
+  <p>Name : Lathiya Harshal</p>
+</header>
+
+<main>
+
+<div class="toc">
+  <h2>Setup note</h2>
+  <p style="margin:0;color:var(--ink-soft);">Question&nbsp;1 builds and saves <code>student_marks.csv</code> — 18 students with a few missing subject marks by design. Run the questions in order from a single script or notebook, since Q2 onward reload and keep reusing the same <code>df</code>.</p>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">1</span><p class="qtext">Create the student_marks.csv dataset with the required fields and some missing subject marks.</p></div>
+  <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+data = {
+    "Rollno": list(range(1, 19)),
+    "Name": ["Aarav","Diya","Kabir","Isha","Vivaan","Anaya","Reyansh","Myra",
+             "Aditya","Sara","Arjun","Tara","Dev","Naina","Yash","Riya",
+             "Kunal","Priya"],
+    "Gender": ["M","F","M","F","M","F","M","F","M","F","M","F","M","F","M","F","M","F"],
+    "English": [78, 88, 65, np.nan, 91, 74, 55, 82, np.nan, 69, 90, 77, 60, 85, np.nan, 72, 95, 80],
+    "Maths":   [82, 91, np.nan, 76, 88, 65, 70, np.nan, 84, 79, 92, 68, np.nan, 90, 73, 81, 87, 75],
+    "Science": [np.nan, 85, 72, 80, 66, 90, 78, 84, 71, np.nan, 89, 73, 82, 77, 68, np.nan, 91, 79],
+    "Category": ["A","B","C","A","B","A","C","B","A","C","B","A","C","B","A","C","B","A"],
+    "Scholarship": ["Yes","No","No","Yes","No","Yes","No","Yes","No","No",
+                    "Yes","No","No","Yes","No","Yes","No","Yes"]
+}
+
+df = pd.DataFrame(data)
+df.to_csv("student_marks.csv", index=False)
+print(df)</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name Gender  English  Maths  Science Category Scholarship
+0        1    Aarav      M     78.0   82.0      NaN        A         Yes
+1        2     Diya      F     88.0   91.0     85.0        B          No
+2        3    Kabir      M     65.0    NaN     72.0        C          No
+3        4     Isha      F      NaN   76.0     80.0        A         Yes
+4        5   Vivaan      M     91.0   88.0     66.0        B          No
+5        6    Anaya      F     74.0   65.0     90.0        A         Yes
+6        7  Reyansh      M     55.0   70.0     78.0        C          No
+7        8     Myra      F     82.0    NaN     84.0        B         Yes
+8        9   Aditya      M      NaN   84.0     71.0        A          No
+9       10     Sara      F     69.0   79.0      NaN        C          No
+10      11    Arjun      M     90.0   92.0     89.0        B         Yes
+11      12     Tara      F     77.0   68.0     73.0        A          No
+12      13      Dev      M     60.0    NaN     82.0        C          No
+13      14    Naina      F     85.0   90.0     77.0        B         Yes
+14      15     Yash      M      NaN   73.0     68.0        A          No
+15      16     Riya      F     72.0   81.0      NaN        C         Yes
+16      17    Kunal      M     95.0   87.0     91.0        B          No
+17      18    Priya      F     80.0   75.0     79.0        A         Yes</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">2</span><p class="qtext">Load the CSV and display shape, column count, row count, column names, statistical summary, info, type, and dtypes.</p></div>
+  <pre><code class="language-python">df = pd.read_csv("student_marks.csv")
+
+print("Shape:", df.shape)
+print("Number of columns:", df.shape[1])
+print("Number of records:", df.shape[0])
+print("Column names:", list(df.columns))
+print("Statistical summary:\n", df.describe())
+print("DataFrame info:")
+df.info()
+print("Type of dataframe:", type(df))
+print("Data type of 'Maths' column:", df["Maths"].dtype)
+print("Data types of all columns:\n", df.dtypes)</code></pre>
+  <div class="output"><span class="output-label">Output</span>Shape: (18, 8)
+Number of columns: 8
+Number of records: 18
+Column names: ['Rollno', 'Name', 'Gender', 'English', 'Maths', 'Science', 'Category', 'Scholarship']
+Statistical summary:
+           Rollno    English      Maths   Science
+count  18.000000  15.000000  15.000000  15.00000
+mean    9.500000  77.400000  80.066667  79.00000
+std     5.338539  11.715679   8.697016   7.92825
+min     1.000000  55.000000  65.000000  66.00000
+25%     5.250000  70.500000  74.000000  72.50000
+50%     9.500000  78.000000  81.000000  79.00000
+75%    13.750000  86.500000  87.500000  84.50000
+max    18.000000  95.000000  92.000000  91.00000
+DataFrame info:
+&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 18 entries, 0 to 17
+Data columns (total 8 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   Rollno       18 non-null     int64  
+ 1   Name         18 non-null     object 
+ 2   Gender       18 non-null     object 
+ 3   English      15 non-null     float64
+ 4   Maths        15 non-null     float64
+ 5   Science      15 non-null     float64
+ 6   Category     18 non-null     object 
+ 7   Scholarship  18 non-null     object 
+dtypes: float64(3), int64(1), object(4)
+memory usage: 1.3+ KB
+Type of dataframe: &lt;class 'pandas.core.frame.DataFrame'&gt;
+Data type of 'Maths' column: float64
+Data types of all columns:
+ Rollno           int64
+Name            object
+Gender          object
+English        float64
+Maths          float64
+Science        float64
+Category        object
+Scholarship     object
+dtype: object</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">3</span><p class="qtext">Display the first 3 rows and the last 2 rows.</p></div>
+  <pre><code class="language-python">print("First 3 rows:\n", df.head(3))
+print("Last 2 rows:\n", df.tail(2))</code></pre>
+  <div class="output"><span class="output-label">Output</span>First 3 rows:
+    Rollno   Name Gender  English  Maths  Science Category Scholarship
+0       1  Aarav      M     78.0   82.0      NaN        A         Yes
+1       2   Diya      F     88.0   91.0     85.0        B          No
+2       3  Kabir      M     65.0    NaN     72.0        C          No
+Last 2 rows:
+     Rollno   Name Gender  English  Maths  Science Category Scholarship
+16      17  Kunal      M     95.0   87.0     91.0        B          No
+17      18  Priya      F     80.0   75.0     79.0        A         Yes</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">4</span><p class="qtext">Display the unique values in Gender and Category.</p></div>
+  <pre><code class="language-python">print("Unique Gender values:", df["Gender"].unique())
+print("Unique Category values:", df["Category"].unique())</code></pre>
+  <div class="output"><span class="output-label">Output</span>Unique Gender values: ['M' 'F']
+Unique Category values: ['A' 'B' 'C']</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">5</span><p class="qtext">Count the number of unique values in Gender, Category, and Scholarship.</p></div>
+  <pre><code class="language-python">print("Unique Gender count:", df["Gender"].nunique())
+print("Unique Category count:", df["Category"].nunique())
+print("Unique Scholarship count:", df["Scholarship"].nunique())</code></pre>
+  <div class="output"><span class="output-label">Output</span>Unique Gender count: 2
+Unique Category count: 3
+Unique Scholarship count: 2</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">6</span><p class="qtext">Display only the Rollno, Name and Science columns.</p></div>
+  <pre><code class="language-python">print(df[["Rollno", "Name", "Science"]])</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name  Science
+0        1    Aarav      NaN
+1        2     Diya     85.0
+2        3    Kabir     72.0
+3        4     Isha     80.0
+4        5   Vivaan     66.0
+5        6    Anaya     90.0
+6        7  Reyansh     78.0
+7        8     Myra     84.0
+8        9   Aditya     71.0
+9       10     Sara      NaN
+10      11    Arjun     89.0
+11      12     Tara     73.0
+12      13      Dev     82.0
+13      14    Naina     77.0
+14      15     Yash     68.0
+15      16     Riya      NaN
+16      17    Kunal     91.0
+17      18    Priya     79.0</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">7</span><p class="qtext">Count missing values, fill subject marks with the column mean (inplace), handle any remaining gaps, then verify.</p></div>
+  <pre><code class="language-python">print("Missing values before:\n", df.isnull().sum())
+
+df.fillna({"English": df["English"].mean()}, inplace=True)
+df.fillna({"Maths": df["Maths"].mean()}, inplace=True)
+df.fillna({"Science": df["Science"].mean()}, inplace=True)
+
+# handle any remaining missing values in other columns with the column mode
+for col in df.columns:
+    if df[col].isnull().any():
+        df.fillna({col: df[col].mode()[0]}, inplace=True)
+
+print("Missing values after:\n", df.isnull().sum())</code></pre>
+  <div class="output"><span class="output-label">Output</span>Missing values before:
+ Rollno         0
+Name           0
+Gender         0
+English        3
+Maths          3
+Science        3
+Category       0
+Scholarship    0
+dtype: int64
+Missing values after:
+ Rollno         0
+Name           0
+Gender         0
+English        0
+Maths          0
+Science        0
+Category       0
+Scholarship    0
+dtype: int64</div>
+  <p class="note">Note: use df.fillna({"col": value}, inplace=True) rather than df["col"].fillna(value, inplace=True) — the column-selected form can silently fail to update the original DataFrame on recent pandas versions (copy-on-write).</p>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">8</span><p class="qtext">Display rows where gender is Female.</p></div>
+  <pre><code class="language-python">print(df[df["Gender"] == "F"])</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno   Name Gender  English      Maths  Science Category Scholarship
+1        2   Diya      F     88.0  91.000000     85.0        B          No
+3        4   Isha      F     77.4  76.000000     80.0        A         Yes
+5        6  Anaya      F     74.0  65.000000     90.0        A         Yes
+7        8   Myra      F     82.0  80.066667     84.0        B         Yes
+9       10   Sara      F     69.0  79.000000     79.0        C          No
+11      12   Tara      F     77.0  68.000000     73.0        A          No
+13      14  Naina      F     85.0  90.000000     77.0        B         Yes
+15      16   Riya      F     72.0  81.000000     79.0        C         Yes
+17      18  Priya      F     80.0  75.000000     79.0        A         Yes</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">9</span><p class="qtext">Display rows where category is B or C.</p></div>
+  <pre><code class="language-python">print(df[df["Category"].isin(["B", "C"])])</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name Gender  English      Maths  Science Category Scholarship
+1        2     Diya      F     88.0  91.000000     85.0        B          No
+2        3    Kabir      M     65.0  80.066667     72.0        C          No
+4        5   Vivaan      M     91.0  88.000000     66.0        B          No
+6        7  Reyansh      M     55.0  70.000000     78.0        C          No
+7        8     Myra      F     82.0  80.066667     84.0        B         Yes
+9       10     Sara      F     69.0  79.000000     79.0        C          No
+10      11    Arjun      M     90.0  92.000000     89.0        B         Yes
+12      13      Dev      M     60.0  80.066667     82.0        C          No
+13      14    Naina      F     85.0  90.000000     77.0        B         Yes
+15      16     Riya      F     72.0  81.000000     79.0        C         Yes
+16      17    Kunal      M     95.0  87.000000     91.0        B          No</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">10</span><p class="qtext">Display Female students who scored more than 70 in Maths.</p></div>
+  <pre><code class="language-python">print(df[(df["Gender"] == "F") & (df["Maths"] > 70)])</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno   Name Gender  English      Maths  Science Category Scholarship
+1        2   Diya      F     88.0  91.000000     85.0        B          No
+3        4   Isha      F     77.4  76.000000     80.0        A         Yes
+7        8   Myra      F     82.0  80.066667     84.0        B         Yes
+9       10   Sara      F     69.0  79.000000     79.0        C          No
+13      14  Naina      F     85.0  90.000000     77.0        B         Yes
+15      16   Riya      F     72.0  81.000000     79.0        C         Yes
+17      18  Priya      F     80.0  75.000000     79.0        A         Yes</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">11</span><p class="qtext">Sort all students by English marks, ascending.</p></div>
+  <pre><code class="language-python">print(df.sort_values(by="English"))</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name Gender  English      Maths  Science Category Scholarship
+6        7  Reyansh      M     55.0  70.000000     78.0        C          No
+12      13      Dev      M     60.0  80.066667     82.0        C          No
+2        3    Kabir      M     65.0  80.066667     72.0        C          No
+9       10     Sara      F     69.0  79.000000     79.0        C          No
+15      16     Riya      F     72.0  81.000000     79.0        C         Yes
+5        6    Anaya      F     74.0  65.000000     90.0        A         Yes
+11      12     Tara      F     77.0  68.000000     73.0        A          No
+3        4     Isha      F     77.4  76.000000     80.0        A         Yes
+14      15     Yash      M     77.4  73.000000     68.0        A          No
+8        9   Aditya      M     77.4  84.000000     71.0        A          No
+0        1    Aarav      M     78.0  82.000000     79.0        A         Yes
+17      18    Priya      F     80.0  75.000000     79.0        A         Yes
+7        8     Myra      F     82.0  80.066667     84.0        B         Yes
+13      14    Naina      F     85.0  90.000000     77.0        B         Yes
+1        2     Diya      F     88.0  91.000000     85.0        B          No
+10      11    Arjun      M     90.0  92.000000     89.0        B         Yes
+4        5   Vivaan      M     91.0  88.000000     66.0        B          No
+16      17    Kunal      M     95.0  87.000000     91.0        B          No</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">12</span><p class="qtext">Gender-wise count of students, with an alternate command for the same result.</p></div>
+  <pre><code class="language-python">print(df["Gender"].value_counts())
+
+# alternate way to get the same counts
+print(df.groupby("Gender").size())</code></pre>
+  <div class="output"><span class="output-label">Output</span>Gender
+M    9
+F    9
+Name: count, dtype: int64
+Gender
+F    9
+M    9
+dtype: int64</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">13</span><p class="qtext">Maximum marks in each subject.</p></div>
+  <pre><code class="language-python">print(df[["English", "Maths", "Science"]].max())</code></pre>
+  <div class="output"><span class="output-label">Output</span>English    95.0
+Maths      92.0
+Science    91.0
+dtype: float64</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">14</span><p class="qtext">Mean marks for each subject.</p></div>
+  <pre><code class="language-python">print(df[["English", "Maths", "Science"]].mean())</code></pre>
+  <div class="output"><span class="output-label">Output</span>English    77.400000
+Maths      80.066667
+Science    79.000000
+dtype: float64</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">15</span><p class="qtext">Add a "total" column with the sum of each student's marks.</p></div>
+  <pre><code class="language-python">df["total"] = df["English"] + df["Maths"] + df["Science"]
+print(df)</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name Gender  English      Maths  Science Category Scholarship       total
+0        1    Aarav      M     78.0  82.000000     79.0        A         Yes  239.000000
+1        2     Diya      F     88.0  91.000000     85.0        B          No  264.000000
+2        3    Kabir      M     65.0  80.066667     72.0        C          No  217.066667
+3        4     Isha      F     77.4  76.000000     80.0        A         Yes  233.400000
+4        5   Vivaan      M     91.0  88.000000     66.0        B          No  245.000000
+5        6    Anaya      F     74.0  65.000000     90.0        A         Yes  229.000000
+6        7  Reyansh      M     55.0  70.000000     78.0        C          No  203.000000
+7        8     Myra      F     82.0  80.066667     84.0        B         Yes  246.066667
+8        9   Aditya      M     77.4  84.000000     71.0        A          No  232.400000
+9       10     Sara      F     69.0  79.000000     79.0        C          No  227.000000
+10      11    Arjun      M     90.0  92.000000     89.0        B         Yes  271.000000
+11      12     Tara      F     77.0  68.000000     73.0        A          No  218.000000
+12      13      Dev      M     60.0  80.066667     82.0        C          No  222.066667
+13      14    Naina      F     85.0  90.000000     77.0        B         Yes  252.000000
+14      15     Yash      M     77.4  73.000000     68.0        A          No  218.400000
+15      16     Riya      F     72.0  81.000000     79.0        C         Yes  232.000000
+16      17    Kunal      M     95.0  87.000000     91.0        B          No  273.000000
+17      18    Priya      F     80.0  75.000000     79.0        A         Yes  234.000000</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">16</span><p class="qtext">Sort all students by total marks, descending.</p></div>
+  <pre><code class="language-python">print(df.sort_values(by="total", ascending=False))</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name Gender  English      Maths  Science Category Scholarship       total
+16      17    Kunal      M     95.0  87.000000     91.0        B          No  273.000000
+10      11    Arjun      M     90.0  92.000000     89.0        B         Yes  271.000000
+1        2     Diya      F     88.0  91.000000     85.0        B          No  264.000000
+13      14    Naina      F     85.0  90.000000     77.0        B         Yes  252.000000
+7        8     Myra      F     82.0  80.066667     84.0        B         Yes  246.066667
+4        5   Vivaan      M     91.0  88.000000     66.0        B          No  245.000000
+0        1    Aarav      M     78.0  82.000000     79.0        A         Yes  239.000000
+17      18    Priya      F     80.0  75.000000     79.0        A         Yes  234.000000
+3        4     Isha      F     77.4  76.000000     80.0        A         Yes  233.400000
+8        9   Aditya      M     77.4  84.000000     71.0        A          No  232.400000
+15      16     Riya      F     72.0  81.000000     79.0        C         Yes  232.000000
+5        6    Anaya      F     74.0  65.000000     90.0        A         Yes  229.000000
+9       10     Sara      F     69.0  79.000000     79.0        C          No  227.000000
+12      13      Dev      M     60.0  80.066667     82.0        C          No  222.066667
+14      15     Yash      M     77.4  73.000000     68.0        A          No  218.400000
+11      12     Tara      F     77.0  68.000000     73.0        A          No  218.000000
+2        3    Kabir      M     65.0  80.066667     72.0        C          No  217.066667
+6        7  Reyansh      M     55.0  70.000000     78.0        C          No  203.000000</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">17</span><p class="qtext">Find the student with the highest total marks.</p></div>
+  <pre><code class="language-python">topper = df.loc[df["total"].idxmax(), "Name"]
+print("Student with highest total marks:", topper)</code></pre>
+  <div class="output"><span class="output-label">Output</span>Student with highest total marks: Kunal</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">18</span><p class="qtext">Find the name of the student who scored the maximum marks in each subject.</p></div>
+  <pre><code class="language-python">for subject in ["English", "Maths", "Science"]:
+    top_student = df.loc[df[subject].idxmax(), "Name"]
+    print(f"Highest in {subject}: {top_student}")</code></pre>
+  <div class="output"><span class="output-label">Output</span>Highest in English: Kunal
+Highest in Maths: Arjun
+Highest in Science: Kunal</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">19</span><p class="qtext">Number of students in each category (A, B, C).</p></div>
+  <pre><code class="language-python">print(df["Category"].value_counts())</code></pre>
+  <div class="output"><span class="output-label">Output</span>Category
+A    7
+B    6
+C    5
+Name: count, dtype: int64</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">20</span><p class="qtext">Number of students who do and don't receive a scholarship.</p></div>
+  <pre><code class="language-python">print(df["Scholarship"].value_counts())</code></pre>
+  <div class="output"><span class="output-label">Output</span>Scholarship
+No     10
+Yes     8
+Name: count, dtype: int64</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">21</span><p class="qtext">Top 3 students by total marks.</p></div>
+  <pre><code class="language-python">print(df.sort_values(by="total", ascending=False).head(3))</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno   Name Gender  English  Maths  Science Category Scholarship  total
+16      17  Kunal      M     95.0   87.0     91.0        B          No  273.0
+10      11  Arjun      M     90.0   92.0     89.0        B         Yes  271.0
+1        2   Diya      F     88.0   91.0     85.0        B          No  264.0</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">22</span><p class="qtext">Convert Scholarship to numeric (Yes → 1, No → 0) using replace().</p></div>
+  <pre><code class="language-python">df["Scholarship"] = df["Scholarship"].replace({"Yes": 1, "No": 0})
+print(df)</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno     Name Gender  English      Maths  Science Category  Scholarship       total
+0        1    Aarav      M     78.0  82.000000     79.0        A            1  239.000000
+1        2     Diya      F     88.0  91.000000     85.0        B            0  264.000000
+2        3    Kabir      M     65.0  80.066667     72.0        C            0  217.066667
+3        4     Isha      F     77.4  76.000000     80.0        A            1  233.400000
+4        5   Vivaan      M     91.0  88.000000     66.0        B            0  245.000000
+5        6    Anaya      F     74.0  65.000000     90.0        A            1  229.000000
+6        7  Reyansh      M     55.0  70.000000     78.0        C            0  203.000000
+7        8     Myra      F     82.0  80.066667     84.0        B            1  246.066667
+8        9   Aditya      M     77.4  84.000000     71.0        A            0  232.400000
+9       10     Sara      F     69.0  79.000000     79.0        C            0  227.000000
+10      11    Arjun      M     90.0  92.000000     89.0        B            1  271.000000
+11      12     Tara      F     77.0  68.000000     73.0        A            0  218.000000
+12      13      Dev      M     60.0  80.066667     82.0        C            0  222.066667
+13      14    Naina      F     85.0  90.000000     77.0        B            1  252.000000
+14      15     Yash      M     77.4  73.000000     68.0        A            0  218.400000
+15      16     Riya      F     72.0  81.000000     79.0        C            1  232.000000
+16      17    Kunal      M     95.0  87.000000     91.0        B            0  273.000000
+17      18    Priya      F     80.0  75.000000     79.0        A            1  234.000000</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">23</span><p class="qtext">Query combining two logical operators (AND, OR, NOT) in a single statement.</p></div>
+  <pre><code class="language-python"># AND (&) combined with NOT (~): Female students not in Category C
+result = df[(df["Gender"] == "F") & (~(df["Category"] == "C"))]
+print(result)</code></pre>
+  <div class="output"><span class="output-label">Output</span>    Rollno   Name Gender  English      Maths  Science Category  Scholarship       total
+1        2   Diya      F     88.0  91.000000     85.0        B            0  264.000000
+3        4   Isha      F     77.4  76.000000     80.0        A            1  233.400000
+5        6  Anaya      F     74.0  65.000000     90.0        A            1  229.000000
+7        8   Myra      F     82.0  80.066667     84.0        B            1  246.066667
+11      12   Tara      F     77.0  68.000000     73.0        A            0  218.000000
+13      14  Naina      F     85.0  90.000000     77.0        B            1  252.000000
+17      18  Priya      F     80.0  75.000000     79.0        A            1  234.000000</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">24</span><p class="qtext">Save the updated DataFrame to student_mark_updated.csv and verify it was created.</p></div>
+  <pre><code class="language-python">import os
+
+df.to_csv("student_mark_updated.csv", index=False)
+print("File created:", os.path.exists("student_mark_updated.csv"))</code></pre>
+  <div class="output"><span class="output-label">Output</span>File created: True</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">25</span><p class="qtext">Load an external dataset and display its summary, column count, and row count.</p></div>
+  <pre><code class="language-python">import pandas as pd
+
+# Iris dataset from the UCI Machine Learning Repository
+url = "https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data"
+columns = ["sepal_length", "sepal_width", "petal_length", "petal_width", "species"]
+
+iris_df = pd.read_csv(url, header=None, names=columns)
+
+print("Statistical summary:\n", iris_df.describe())
+print("Number of columns:", iris_df.shape[1])
+print("Number of rows:", iris_df.shape[0])</code></pre>
+  <div class="output"><span class="output-label">Output</span>Statistical summary:
+        sepal_length  sepal_width  petal_length  petal_width
+count    150.000000   150.000000    150.000000   150.000000
+mean       5.843333     3.054000      3.758667     1.198667
+std        0.828066     0.433594      1.764420     0.763161
+min        4.300000     2.000000      1.000000     0.100000
+25%        5.100000     2.800000      1.600000     0.300000
+50%        5.800000     3.000000      4.350000     1.300000
+75%        6.400000     3.300000      5.100000     1.800000
+max        7.900000     4.400000      6.900000     2.500000
+Number of columns: 5
+Number of rows: 150</div>
+  <p class="note">Note: this cell needs an internet connection to fetch the CSV. Any dataset from Kaggle or the UCI repository works the same way — just swap the url and column names for the one you choose.</p>
+</div>
+
+</main>
+
+<footer>All snippets are plain Python 3 with Pandas — run Q1 first to create the CSV, then run the rest in order from the same script or notebook session.</footer>
+
+<script>hljs.highlightAll();</script>
+</body>
+</html>

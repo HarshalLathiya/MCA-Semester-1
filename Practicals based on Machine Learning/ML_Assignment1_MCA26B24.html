@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ML Practical Assignment 1 — Solutions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f4f0;
+    --panel:#ffffff;
+    --ink:#1e2430;
+    --ink-soft:#5a6270;
+    --accent:#2c4a6e;
+    --accent-2:#b5651d;
+    --line:#dedad2;
+    --code-bg:#1b2230;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.5;
+  }
+  header{
+    padding:48px 24px 32px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
+  }
+  header h1{
+    font-size:1.9rem;
+    margin:0 0 6px;
+    letter-spacing:0.2px;
+    font-weight:600;
+    color:var(--accent);
+  }
+  header p{
+    margin:2px 0;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    font-family:Georgia, serif;
+  }
+  main{
+    max-width:820px;
+    margin:0 auto;
+    padding:32px 20px 80px;
+  }
+  .question{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:28px;
+    overflow:hidden;
+  }
+  .question-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    padding:18px 22px 12px;
+  }
+  .qnum{
+    font-family:Georgia,serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--accent-2);
+    min-width:26px;
+  }
+  .qtext{
+    font-size:1rem;
+    color:var(--ink);
+    margin:0;
+  }
+  pre{
+    margin:0;
+    padding:16px 20px;
+    overflow-x:auto;
+    background:var(--code-bg);
+    font-size:0.88rem;
+  }
+  code{
+    font-family:'Consolas','Menlo',monospace;
+  }
+  .output{
+    padding:12px 22px 18px;
+    font-family:'Consolas','Menlo',monospace;
+    font-size:0.85rem;
+    color:#3a4552;
+    background:#f0efe9;
+    border-top:1px solid var(--line);
+    white-space:pre-wrap;
+  }
+  .output-label{
+    font-family:Georgia,serif;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    display:block;
+  }
+  .note{
+    margin:0;
+    padding:0 22px 16px;
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  footer{
+    text-align:center;
+    padding:24px;
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Practical Assignment&nbsp;1 — Machine Learning</h1>
+  <p>GLS University · Faculty of Computer Application and Information Technology</p>
+  <p>MCA — Semester I · Division B </p>
+  <p>Name : Lathiya Harshal </p>
+</header>
+
+<main>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">1</span><p class="qtext">Variables of each basic data type, printed with their values and types.</p></div>
+  <pre><code class="language-python">my_integer = 42
+my_float = 3.14
+my_complex = 2 + 3j
+my_string = "Hello, Python!"
+my_boolean = True
+
+print(my_integer, "->", type(my_integer))
+print(my_float, "->", type(my_float))
+print(my_complex, "->", type(my_complex))
+print(my_string, "->", type(my_string))
+print(my_boolean, "->", type(my_boolean))</code></pre>
+  <div class="output"><span class="output-label">Output</span>42 -> &lt;class 'int'&gt;
+3.14 -> &lt;class 'float'&gt;
+(2+3j) -> &lt;class 'complex'&gt;
+Hello, Python! -> &lt;class 'str'&gt;
+True -> &lt;class 'bool'&gt;</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">2</span><p class="qtext">String length, uppercase conversion, and word replacement.</p></div>
+  <pre><code class="language-python">my_string = "Machine learning is fascinating"
+
+print(len(my_string))
+print(my_string.upper())
+print(my_string.replace("fascinating", "powerful"))</code></pre>
+  <div class="output"><span class="output-label">Output</span>32
+MACHINE LEARNING IS FASCINATING
+Machine learning is powerful</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">3</span><p class="qtext">Arithmetic operations, power/root, and remainder on two numbers.</p></div>
+  <pre><code class="language-python">n1 = 15
+n2 = 4
+
+print("Sum:", n1 + n2)
+print("Difference:", n1 - n2)
+print("Product:", n1 * n2)
+print("Division:", n1 / n2)
+
+print("Square of n2:", n2 ** 2)
+print("Cube of n2:", n2 ** 3)
+print("Square root of n2:", n2 ** 0.5)
+
+print("Remainder of n1 and n2:", n1 % n2)</code></pre>
+  <div class="output"><span class="output-label">Output</span>Sum: 19
+Difference: 11
+Product: 60
+Division: 3.75
+Square of n2: 16
+Cube of n2: 64
+Square root of n2: 2.0
+Remainder of n1 and n2: 3</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">4</span><p class="qtext">A five-element mixed list, with indexing and slicing.</p></div>
+  <pre><code class="language-python">my_list = [10, "apple", 20.5, "banana", 30]
+
+print(my_list[0])
+print(my_list[-1])
+print(my_list[1:4])</code></pre>
+  <div class="output"><span class="output-label">Output</span>10
+30
+['apple', 20.5, 'banana']</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">5</span><p class="qtext">Append, remove, membership check, sort and reverse on the list.</p></div>
+  <pre><code class="language-python">print(my_list)
+
+my_list.append("cherry")
+print(my_list)
+
+my_list.remove(20.5)
+print(my_list)
+
+print("apple" in my_list)
+
+# my_list holds mixed types (int/float/str), which Python cannot
+# sort together, so sorting is demonstrated on a numeric-only list.
+numbers = [10, 30, 5, 20.5]
+numbers.sort()
+print(numbers)
+
+numbers.reverse()
+print(numbers)</code></pre>
+  <div class="output"><span class="output-label">Output</span>[10, 'apple', 20.5, 'banana', 30]
+[10, 'apple', 20.5, 'banana', 30, 'cherry']
+[10, 'apple', 'banana', 30, 'cherry']
+True
+[5, 10, 20.5, 30]
+[30, 20.5, 10, 5]</div>
+  <p class="note">Note: sorting mixed int/str/float elements directly raises a TypeError, so a numeric-only copy is used for the sort/reverse demo.</p>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">6</span><p class="qtext">Dictionary access, insertion, deletion and key check.</p></div>
+  <pre><code class="language-python">my_dict = {"name": "Aarav", "age": 21, "course": "MCA"}
+
+print(my_dict["course"])
+
+my_dict["city"] = "Ahmedabad"
+print(my_dict)
+
+del my_dict["age"]
+print(my_dict)
+
+print("name" in my_dict)</code></pre>
+  <div class="output"><span class="output-label">Output</span>MCA
+{'name': 'Aarav', 'age': 21, 'course': 'MCA', 'city': 'Ahmedabad'}
+{'name': 'Aarav', 'course': 'MCA', 'city': 'Ahmedabad'}
+True</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">7</span><p class="qtext">Type conversions: int→str, str→int, float→int, str→list.</p></div>
+  <pre><code class="language-python">num = 100
+str_num = str(num)
+print(str_num, type(str_num))
+
+str_val = "250"
+int_val = int(str_val)
+print(int_val, type(int_val))
+
+float_val = 9.8
+int_from_float = int(float_val)
+print(int_from_float, type(int_from_float))
+
+text = "Python"
+char_list = list(text)
+print(char_list)</code></pre>
+  <div class="output"><span class="output-label">Output</span>100 &lt;class 'str'&gt;
+250 &lt;class 'int'&gt;
+9 &lt;class 'int'&gt;
+['P', 'y', 't', 'h', 'o', 'n']</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">8</span><p class="qtext">Boolean variables combined with logical operators.</p></div>
+  <pre><code class="language-python">is_raining = False
+is_sunny = True
+
+is_good_day = (not is_raining) and is_sunny
+print(is_good_day)</code></pre>
+  <div class="output"><span class="output-label">Output</span>True</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">9</span><p class="qtext">Check whether an entered integer is even or odd.</p></div>
+  <pre><code class="language-python">num = int(input("Enter an integer: "))
+
+if num % 2 == 0:
+    print(f"{num} is even")
+else:
+    print(f"{num} is odd")</code></pre>
+  <div class="output"><span class="output-label">Sample run</span>Enter an integer: 7
+7 is odd</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">10</span><p class="qtext">Check whether an entered number is positive, negative, or zero.</p></div>
+  <pre><code class="language-python">num = float(input("Enter a number: "))
+
+if num > 0:
+    print("Positive")
+elif num < 0:
+    print("Negative")
+else:
+    print("Zero")</code></pre>
+  <div class="output"><span class="output-label">Sample run</span>Enter a number: -5
+Negative</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">11</span><p class="qtext">Print all numbers from 1 to 10.</p></div>
+  <pre><code class="language-python">for i in range(1, 11):
+    print(i)</code></pre>
+  <div class="output"><span class="output-label">Output</span>1
+2
+3
+4
+5
+6
+7
+8
+9
+10</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">12</span><p class="qtext">Sum of all numbers from 1 to 100.</p></div>
+  <pre><code class="language-python">total = sum(range(1, 101))
+print("Sum of 1 to 100:", total)</code></pre>
+  <div class="output"><span class="output-label">Output</span>Sum of 1 to 100: 5050</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">13</span><p class="qtext">Print the multiplication table of a given number.</p></div>
+  <pre><code class="language-python">num = int(input("Enter a number: "))
+
+for i in range(1, 11):
+    print(f"{num} x {i} = {num * i}")</code></pre>
+  <div class="output"><span class="output-label">Sample run</span>Enter a number: 6
+6 x 1 = 6
+6 x 2 = 12
+6 x 3 = 18
+6 x 4 = 24
+6 x 5 = 30
+6 x 6 = 36
+6 x 7 = 42
+6 x 8 = 48
+6 x 9 = 54
+6 x 10 = 60</div>
+</div>
+
+<div class="question">
+  <div class="question-head"><span class="qnum">14</span><p class="qtext">Generate a multiplication table from 1 to 10 using nested loops.</p></div>
+  <pre><code class="language-python">for i in range(1, 11):
+    for j in range(1, 11):
+        print(f"{i * j:4}", end=" ")
+    print()</code></pre>
+  <div class="output"><span class="output-label">Output</span>   1    2    3    4    5    6    7    8    9   10 
+   2    4    6    8   10   12   14   16   18   20 
+   3    6    9   12   15   18   21   24   27   30 
+   4    8   12   16   20   24   28   32   36   40 
+   5   10   15   20   25   30   35   40   45   50 
+   6   12   18   24   30   36   42   48   54   60 
+   7   14   21   28   35   42   49   56   63   70 
+   8   16   24   32   40   48   56   64   72   80 
+   9   18   27   36   45   54   63   72   81   90 
+  10   20   30   40   50   60   70   80   90  100</div>
+</div>
+
+</main>
+
+<footer>All snippets are plain Python 3 — copy any block into a .py file or a notebook cell and run it directly.</footer>
+
+<script>hljs.highlightAll();</script>
+</body>
+</html>

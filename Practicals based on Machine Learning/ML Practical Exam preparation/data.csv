@@ -1,0 +1,61 @@
+Student_ID,Name,Age,Gender,City,Study_Hours_Per_Week,Attendance_Percentage,Previous_Semester_Score,Assignment_Average,Internet_Access,Learning_Mode,Final_Exam_Score,Result
+1001,Aarav Patel,20.0,Male,Ahmedabad,18.0,92.0,78.0,84.0,Yes,Offline,86.0,Pass
+1002,Diya Shah,21.0,Female,Surat,12.0,88.0,82.0,79.0,Yes,Online,81.0,Pass
+1003,Vivaan Desai,19.0,Male, rajkot ,8.0,75.0,65.0,70.0,No,Offline,68.0,Pass
+1004,Anaya Mehta,22.0,Female,Ahmedabad,25.0,96.0,91.0,94.0,Yes,Hybrid,95.0,Pass
+1005,Reyansh Joshi,,Male,Vadodara,10.0,80.0,72.0,68.0,Yes,Online,71.0,Pass
+1006,Sara Khan,21.0,Female,Surat,six,65.0,58.0,62.0,No,Offline,55.0,Fail
+1007,Arjun Trivedi,23.0,Male,GANDHINAGAR,15.0,85.0,80.0,77.0,Yes,Hybrid,83.0,Pass
+1008,Myra Bhatt,20.0,Female,Ahmedabad,20.0,90.0,88.0,91.0,Yes,Online,92.0,Pass
+1009,Kabir Shah,19.0,Male,Rajkot,,58.0,54.0,50.0,No,Offline,48.0,Fail
+1010,Ira Patel,22.0,Female,Vadodara,14.0,82.0,76.0,80.0,Yes,Hybrid,79.0,Pass
+1011,Dev Malhotra,21.0,male,Ahmedabad,11.0,78.0,70.0,73.0,Yes,Online,74.0,Pass
+1012,Aanya Vyas,20.0,Female,Surat,17.0,91.0,85.0,89.0,Yes,Offline,90.0,Pass
+1013,Krish Parmar,19.0,Male,Bhavnagar,7.0,,60.0,57.0,No,Online,52.0,Fail
+1014,Saanvi Shah,22.0,Female,Ahmedabad,22.0,94.0,90.0,92.0,Yes,Hybrid,94.0,Pass
+1015,Rudra Dave,21.0, M ,Rajkot,9.0,73.0,68.0,65.0,Yes,Offline,66.0,Pass
+1016,Kiara Patel,150.0,Female,Gandhinagar,13.0,86.0,81.0,83.0,Yes,Online,84.0,Pass
+1017,Atharv Joshi,24.0,Male,Vadodara,4.0,52.0,49.0,45.0,No,Offline,42.0,Fail
+1018,Navya Mehta,19.0,Female,Surat,19.0,89.0,,87.0,Yes,Hybrid,88.0,Pass
+1019,Yuvaan Shah,21.0,Male,Ahmedabad,16.0,87.0,79.0,82.0,YES,Online,85.0,Pass
+1020,Aditi Desai,22.0,Female,Bhavnagar,90.0,69.0,63.0,60.0,No,Offline,59.0,Fail
+1021,Dhruv Patel,20.0,Male,Rajkot,21.0,93.0,86.0,90.0,Yes,Hybrid,91.0,Pass
+1022,Riya Trivedi,21.0,Female,Ahmedabad,12.0,84.0,77.0,,Yes,Online,80.0,Pass
+1023,Om Shah,19.0,Male,Surat,6.0,61.0,56.0,54.0, no ,Offline,50.0,Fail
+1024,Pari Bhatt,20.0,Female,Vadodara,23.0,eighty,92.0,96.0,Yes,Hybrid,97.0,Pass
+1025,Advik Mehta,22.0,Male,Gandhinagar,10.0,76.0,71.0,69.0,Yes,Online,72.0,Pass
+1026,Tara Joshi,21.0,Female,Rajkot,15.0,83.0,80.0,78.0,,Offline,82.0,Pass
+1027,Ishaan Dave,20.0,Male,Ahmedabad,3.0,48.0,45.0,42.0,No,Online,39.0,Fail
+1028,Mira Parmar,23.0,Female,Surat,18.0,90.0,87.0,85.0,Yes,hybrid,89.0,Pass
+1029,Aarav Patel,20.0,Male,Ahmedabad,18.0,135.0,78.0,84.0,Yes,Offline,86.0,Pass
+1030,Nivaan Vyas,21.0,Male,Bhavnagar,9.0,71.0,66.0,64.0,No,Online,63.0,Pass
+1031,Anvi Shah,20.0,Female,Ahmedabad,16.0,88.0,83.0,86.0,Yes,,87.0,Pass
+1032,Rohan Patel,22.0,Male,Surat,7.0,67.0,59.0,61.0,No,Offline,57.0,Fail
+1033,Zara Khan,19.0,Female,Rajkot,24.0,97.0,94.0,93.0,Yes,Online ,96.0,Pass
+1034,Vihaan Desai,21.0,Male,Vadodara,13.0,81.0,-12.0,76.0,Yes,Hybrid,78.0,Pass
+1035,Aarohi Mehta,20.0,Female,Gandhinagar,11.0,79.0,72.0,74.0,Yes,Offline,76.0,Pass
+1036,Kian Joshi,19.0,Male,Ahmedabad,5.0,57.0,51.0,48.0,No,Online,46.0,Fail
+1037,Prisha Dave,22.0,Female,Surat,20.0,93.0,89.0,91.0,Yes,Hybrid,,Pass
+1038,Aryan Parmar,21.0,Male,Rajkot,14.0,85.0,78.0,80.0,Yes,Offline,82.0,Pass
+1039,Ishita Bhatt,20.0,Female,Ahmedabad,9.0,74.0,68.0,70.0,No,Online,67.0,pass
+1040,Samarth Shah,23.0,Male,Vadodara,17.0,89.0,84.0,86.0,Yes,Hybrid,88.0,Pass
+1041,Vanya Patel,19.0,Female,Bhavnagar,6.0,63.0,58.0,250.0,No,Offline,53.0,Fail
+1042,Aarav Patel,20.0,Male,Ahmedabad,18.0,92.0,78.0,84.0,Yes,Offline,absent,Pass
+1043,Reva Trivedi,21.0,Female,Surat,15.0,86.0,82.0,85.0,Yes,Online,84.0,Pass
+1044,Yash Mehta,22.0,Male,,8.0,70.0,64.0,62.0,No,Offline,60.0,Pass
+1045,Amaira Shah,20.0,Female,Rajkot,26.0,98.0,95.0,97.0,Yes,Hybrid,99.0,FAIL
+1046,Parth Desai,21.0,Male,Ahmedabad,12.0,82.0,74.0,77.0,Yes,Online,79.0,Pass
+1047,Anika Joshi,19.0,Female,Vadodara,10.0,77.0,73.0,71.0,Yes,Offline,74.0,Pass
+1048,Shiv Patel,20.0,Male,Surat,2.0,42.0,38.0,40.0,No,Online,145.0,Fail
+1049,Meera Vyas,22.0,Female,Ahmedabad,19.0,91.0,88.0,90.0,Yes,Hybrid,92.0,Pass
+1050,Ayaan Khan,21.0,,Rajkot,13.0,80.0,76.0,75.0,Yes,Offline,78.0,Pass
+1051,Riddhi Bhatt,20.0,Female,Gandhinagar,14.0,85.0,81.0,83.0,Yes,Online,84.0,Pass
+1052,Manav Parmar,19.0,Male,Bhavnagar,7.0,66.0,61.0,58.0,No,Offline,54.0,Fail
+1053,Aisha Desai,22.0,Female,Surat,21.0,94.0,90.0,92.0,Yes,Hybrid,95.0,Pass
+1054,,20.0,Male,Ahmedabad,16.0,87.0,82.0,85.0,Yes,Online,86.0,Pass
+1055,Siya Mehta,21.0,Female,Rajkot,9.0,72.0,67.0,69.0,No,Offline,65.0,Pass
+1056,Dev Patel,23.0,Male,Vadodara,18.0,90.0,86.0,88.0,Yes,Hybrid,91.0,Pass
+1057,Anaya Mehta,22.0,Female,Ahmedabad,25.0,96.0,91.0,94.0,Yes,Hybrid,95.0,Pass
+1058,Rudra Dave,21.0,Male,Rajkot,9.0,73.0,68.0,65.0,Yes,Offline,66.0,Pass
+1059,Ishaan Patel,20.0,Male,Surat,11.0,79.0,74.0,72.0,Yes,Online,76.0,Pass
+1060,Mahi Shah,21.0,Female,Ahmedabad,0.0,0.0,0.0,0.0,No,Offline,0.0,Fail
